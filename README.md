@@ -15,7 +15,7 @@
 |--------|--------|---------------|-----------|
 | [**apps/ats**](apps/ats/) | Recruitment automation | TF-IDF weighted Word2Vec + fuzzy skill extraction | FastAPI REST service, Docker |
 | [**apps/lexiscan**](apps/lexiscan/) | Support ticket routing | TF-IDF + Multinomial Naïve Bayes with confidence thresholding | Python library + CLI |
-| [**apps/finrag**](apps/finrag/) | Financial document intelligence (SEC filings) | Hybrid retrieval + reranking + cited generation, eval-gated — *scaffold* | FastAPI REST service, Docker Compose |
+| [**apps/finrag**](apps/finrag/) | Financial document intelligence (SEC filings) | Hybrid retrieval + reranking + cited generation, eval-gated — *in progress: ingestion* | FastAPI REST service, Docker Compose |
 
 ---
 
@@ -51,9 +51,11 @@ Raw text ──► Vectoriser (BoW / TF-IDF) ──► Naïve Bayes ──► Ca
 
 → Full docs: [`apps/lexiscan/README.md`](apps/lexiscan/README.md)
 
-### `apps/finrag` — SEC Filings RAG Platform *(scaffold)*
+### `apps/finrag` — SEC Filings Question Answering *(in progress)*
 
-Answers an analyst's questions about 10-K / 10-Q filings with the stated figure and a citation to the page, and refuses when the filing does not contain the answer. The deliverable is the measurement: a golden set written from the documents, retrieval and generation scored separately, and an ablation table showing what each change bought.
+Answers an analyst's questions about 10-K / 10-Q filings with the stated figure and a citation to the printed page, and refuses when the filing does not contain the answer. The deliverable is the measurement: a golden set written from the documents, retrieval and generation scored separately, and an ablation table showing what each change bought.
+
+**Built so far:** a rate-limited, idempotent EDGAR downloader and a page parser. Together they have ingested 620 filings from 20 companies (45,816 pages) and mapped 96.8 % of pages to their printed page number. 54 tests, 97 % coverage.
 
 ```
 Filing ──► Parser ──► Structure-aware chunks ──► pgvector + FTS ──► Hybrid + RRF ──► Rerank ──► Cited answer / refusal
@@ -116,8 +118,9 @@ project-ark/
 │   │   ├── data/                   # Labelled training tickets
 │   │   ├── tests/
 │   │   └── pyproject.toml
-│   └── finrag/                     # SEC filings RAG platform (scaffold)
+│   └── finrag/                     # SEC filings question answering (in progress)
 │       ├── app/                    # FastAPI: config, API contract, /health
+│       ├── ingest/                 # EDGAR downloader, page parser, inspection CLI
 │       ├── data/golden_set.jsonl   # Q/A pairs written from the filings
 │       ├── evals/                  # Golden-set schema + eval runner (merge gate)
 │       ├── docs/                   # brief, architecture (C4), ADRs

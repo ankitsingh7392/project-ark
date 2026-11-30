@@ -34,3 +34,6 @@ Thumbs.db
 *.egg-info/
 dist/
 build/
+
+# SEC filings — downloaded by `make corpus`, never committed (data/README.md)
+data/filings/

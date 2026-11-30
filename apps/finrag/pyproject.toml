@@ -1,7 +1,7 @@
 [project]
 name = "finrag"
 version = "0.1.0"
-description = "Enterprise RAG platform over SEC 10-K/10-Q filings: hybrid retrieval, reranking, cited answers, honest refusal, and an eval suite that gates merges."
+description = "RAG over SEC 10-K/10-Q filings: hybrid retrieval, reranking, cited answers, honest refusal, and an eval suite that gates merges."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -11,13 +11,15 @@ dependencies = [
     "pydantic-settings>=2.9,<3",
     "psycopg[binary]>=3.2,<4",
     "structlog>=25.1,<26",
+    "httpx>=0.28,<1",
+    "beautifulsoup4>=4.12,<5",
+    "lxml>=5.3,<7",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=8.3,<9",
     "pytest-cov>=6.0,<7",
-    "httpx>=0.28,<1",
     "pyright>=1.1.400,<2",
 ]
 
@@ -29,6 +31,6 @@ addopts = "-q"
 [tool.pyright]
 typeCheckingMode = "basic"
 pythonVersion = "3.12"
-include = ["app", "evals", "tests"]
+include = ["app", "evals", "ingest", "tests"]
 venvPath = "."
 venv = ".venv"
