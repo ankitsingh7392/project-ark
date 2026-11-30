@@ -1,7 +1,7 @@
-# FinRAG — one-page brief
+# FinRAG — product brief
 
-> Roadmap P1 ① milestone 1. Written before any retrieval code. Edit freely; this is the
-> opening paragraph of the README and the first 20 seconds of the interview story.
+> Written before any retrieval code, to fix the user, the definition of a correct answer
+> and the service-level objectives that every later design decision is measured against.
 
 ## The sentence
 
@@ -21,7 +21,7 @@ contain the answer.**
 ## Five real example questions (also rows g0001–g0005 of the golden set)
 
 1. What was Apple's total net sales for fiscal year 2023? *(simple lookup)*
-2. According to the segment table in Apple's FY2023 10-K, what were net sales for the Services segment? *(table extraction)*
+2. According to the segment table in Apple's FY2023 10-K, what were net sales for the Greater China segment? *(table extraction)*
 3. How did Apple's gross margin percentage change between fiscal 2022 and fiscal 2023? *(multi-hop)*
 4. Which of Apple and Microsoft reported higher total revenue for fiscal year 2023? *(comparative)*
 5. What was Apple's total net sales for fiscal year 2030? *(unanswerable — must refuse)*

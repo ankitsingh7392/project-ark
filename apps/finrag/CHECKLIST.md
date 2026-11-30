@@ -2,7 +2,7 @@
 
 - **Project type:** RAG
 - **Standard:** [`/CHECKLIST.md`](../../CHECKLIST.md) at commit `8b22cb6`
-- **Last full verification:** not yet — scaffold only (2026-10-15)
+- **Last full verification:** not yet; ingestion milestone in progress (2026-10-15)
 
 Status: `[x]` verified, `[ ]` not done, `[N/A]` with the rule that excludes it.
 Every `[x]` has evidence: the command and its output line, or the artifact path.

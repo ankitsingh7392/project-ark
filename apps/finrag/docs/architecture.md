@@ -17,11 +17,12 @@ flowchart LR
         RR -->|top 5–8 chunks| GEN[Grounded generation<br/>structured claims + citations]
     end
 
-    GEN -->|chat completion, streamed| LLM[LLM provider<br/>via P3 gateway later]
+    GEN -->|chat completion, streamed| LLM[LLM provider<br/>behind a model gateway (later)]
     GEN -->|SSE: claims, citations| U
 
     subgraph ingest [Ingestion pipeline — make setup]
-        EDGAR[SEC EDGAR 10-K / 10-Q] -->|download| PARSE[Parser<br/>tiered: PyMuPDF → Docling → vision]
+        EDGAR[SEC EDGAR 10-K / 10-Q] -->|HTTPS, User-Agent,<br/>≤ 8 req/s| FETCH[Downloader<br/>ingest/edgar.py]
+        FETCH -->|HTML + sidecar| PARSE[Page parser<br/>ingest/parse.py — ADR 004]
         PARSE -->|structure-aware chunks<br/>ADR 002| CHUNK[Chunker + metadata]
         CHUNK -->|embed, upsert by content hash| PG
     end
@@ -62,7 +63,7 @@ sequenceDiagram
 | Retrieval | `app/retrieval/` *(later)* | hybrid BM25 + dense, RRF, tenant filter (ADR 003) |
 | Reranker | `app/rerank.py` *(later)* | cross-encoder over the shortlist |
 | Generation | `app/generate.py` *(later)* | context assembly, structured output, citation verification, refusal |
-| Ingestion | `ingest/` *(later)* | parse, chunk (ADR 002), embed, idempotent upsert |
+| Ingestion | `ingest/` | download from EDGAR, split into pages with printed labels and sections (ADR 004); chunk (ADR 002), embed, upsert *(later)* |
 | Golden set + eval | `data/golden_set.jsonl`, `evals/` | the real deliverable; gates merges |
 
 ## External systems
@@ -76,7 +77,8 @@ sequenceDiagram
 ## Trust boundaries
 
 - User input and **retrieved document text are both untrusted**. Document text is
-  delimited and labelled as data in the prompt (indirect prompt injection is the defining
-  RAG attack; P6 red-teams it).
+  delimited and labelled as data in the prompt, because indirect prompt injection through
+  retrieved content is the defining RAG attack. An automated red-team suite for it is planned as
+  a separate security project in this repository.
 - Model output is parsed against `QueryResponse`; a citation that does not resolve to a
   retrieved chunk is dropped and, if none remain, the answer becomes a refusal.
