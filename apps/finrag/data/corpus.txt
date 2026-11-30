@@ -1,0 +1,33 @@
+# Tickers in the FinRAG corpus. One per line, optionally followed by a CIK to pin it.
+# `make corpus` downloads their 10-K and 10-Q filings since 2019. 20 companies × ~7 years × 4 filings ≈ 560 filings (brief: ≥ 500).
+# Chosen to span sectors, fiscal calendars and filing styles, not for market weight.
+
+# Technology
+AAPL   # fiscal year ends late September
+MSFT   # fiscal year ends June
+NVDA   # fiscal year ends late January
+GOOGL
+META
+INTC
+CSCO   # fiscal year ends July
+
+# Financials — banks file thousands of forms a year; exercises submissions pagination
+JPM
+BAC
+V      # fiscal year ends September
+
+# Consumer and retail
+AMZN
+WMT    # fiscal year ends January
+KO
+PG     # fiscal year ends June
+HD     # fiscal year ends January/February
+
+# Health care
+JNJ
+PFE
+UNH
+
+# Energy and industrials
+XOM 34088  # pinned: the ticker map now points at a 2026 holding company with no history
+TSLA

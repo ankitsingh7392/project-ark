@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     llm_provider: str = "anthropic"
     log_level: str = "info"
     db_health_timeout_s: int = 2
+    # EDGAR requires "<name> <email>" on every request; it rejects anonymous clients.
+    sec_user_agent: str | None = None
+    filings_dir: str = "data/filings"
 
 
 settings = Settings()
