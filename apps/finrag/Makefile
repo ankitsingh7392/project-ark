@@ -1,5 +1,5 @@
 # Per-app task runner. Target names are the contract in docs/standards/toolchain.md.
-.PHONY: setup up down test test-smoke lint typecheck eval bench clean corpus show
+.PHONY: setup up down test test-smoke lint typecheck eval eval-retrieval bench clean corpus show
 
 setup:       ## Install deps (uv sync --frozen). The corpus is `make corpus` (network, ~5 min).
 	uv sync --frozen --dev
@@ -24,6 +24,9 @@ typecheck:   ## pyright
 
 eval:        ## Validate the golden set and run the eval suite (baseline not recorded yet)
 	uv run python -m evals.run_eval
+
+eval-retrieval: ## Retrieval eval: hit@5, recall@5, precision@5, MRR on the golden set (CPU, ~1 min)
+	uv run python -m evals.eval_retrieval
 
 bench:       ## N/A until there is a /query endpoint (CHECKLIST 8.2)
 	@echo "N/A: no /query endpoint yet — see CHECKLIST.md 8.2"
