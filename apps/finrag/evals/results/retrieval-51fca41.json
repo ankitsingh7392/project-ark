@@ -1,0 +1,412 @@
+{
+  "commit": "51fca41",
+  "timestamp": "2026-12-22T18:47:35Z",
+  "dataset_sha256": "eb23666af0459506b90133200473fa6401e680e31dac3627c67a904630a4443d",
+  "config": {
+    "k": 5,
+    "retriever": "dense",
+    "model": "BAAI/bge-small-en-v1.5",
+    "chunk_max_tokens": 600,
+    "chunk_overlap_tokens": 75,
+    "documents": [
+      "AAPL 10-K FY2023",
+      "MSFT 10-K FY2023",
+      "MSFT 10-K FY2024"
+    ],
+    "chunks": 479
+  },
+  "metrics": {
+    "all": {
+      "n": 17,
+      "hit@k": 0.765,
+      "recall@k": 0.583,
+      "precision@k": 0.212,
+      "mrr": 0.588
+    },
+    "verified_only": {
+      "n": 0,
+      "hit@k": null,
+      "recall@k": null,
+      "precision@k": null,
+      "mrr": null
+    },
+    "category:comparative": {
+      "n": 2,
+      "hit@k": 0.5,
+      "recall@k": 0.125,
+      "precision@k": 0.1,
+      "mrr": 0.5
+    },
+    "category:multi_hop": {
+      "n": 4,
+      "hit@k": 0.75,
+      "recall@k": 0.75,
+      "precision@k": 0.15,
+      "mrr": 0.625
+    },
+    "category:simple_lookup": {
+      "n": 6,
+      "hit@k": 0.667,
+      "recall@k": 0.417,
+      "precision@k": 0.233,
+      "mrr": 0.333
+    },
+    "category:table_extraction": {
+      "n": 5,
+      "hit@k": 1.0,
+      "recall@k": 0.833,
+      "precision@k": 0.28,
+      "mrr": 0.9
+    }
+  },
+  "latency_ms": {
+    "p50": 6.62,
+    "p95": 7.85
+  },
+  "tokens": null,
+  "cost_usd": 0.0,
+  "data_bugs": [],
+  "rows": [
+    {
+      "id": "g0001",
+      "category": "simple_lookup",
+      "verified": false,
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0.0,
+      "gold": [
+        "AAPL 10-K FY2023 p.28"
+      ],
+      "top": [
+        "AAPL 10-K FY2023 p.22 (0.809)",
+        "AAPL 10-K FY2023 p.48 (0.807)",
+        "AAPL 10-K FY2023 p.35 (0.791)",
+        "AAPL 10-K FY2023 p.20 (0.783)",
+        "AAPL 10-K FY2023 p.21 (0.775)"
+      ]
+    },
+    {
+      "id": "g0002",
+      "category": "table_extraction",
+      "verified": false,
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "gold": [
+        "AAPL 10-K FY2023 p.21"
+      ],
+      "top": [
+        "AAPL 10-K FY2023 p.21 (0.818)",
+        "AAPL 10-K FY2023 p.48 (0.775)",
+        "AAPL 10-K FY2023 p.22 (0.763)",
+        "AAPL 10-K FY2023 p.35 (0.742)",
+        "AAPL 10-K FY2023 p.47 (0.738)"
+      ]
+    },
+    {
+      "id": "g0003",
+      "category": "multi_hop",
+      "verified": false,
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "gold": [
+        "AAPL 10-K FY2023 p.23"
+      ],
+      "top": [
+        "AAPL 10-K FY2023 p.23 (0.780)",
+        "AAPL 10-K FY2023 p.20 (0.778)",
+        "AAPL 10-K FY2023 p.33 (0.753)",
+        "AAPL 10-K FY2023 p.48 (0.734)",
+        "AAPL 10-K FY2023 p.22 (0.727)"
+      ]
+    },
+    {
+      "id": "g0004",
+      "category": "comparative",
+      "verified": false,
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0.0,
+      "gold": [
+        "AAPL 10-K FY2023 p.28",
+        "MSFT 10-K FY2023 p.58"
+      ],
+      "top": [
+        "AAPL 10-K FY2023 p.20 (0.723)",
+        "AAPL 10-K FY2023 p.35 (0.723)",
+        "AAPL 10-K FY2023 p.48 (0.713)",
+        "MSFT 10-K FY2023 p.95 (0.712)",
+        "MSFT 10-K FY2023 p.47 (0.711)"
+      ]
+    },
+    {
+      "id": "g0006",
+      "category": "simple_lookup",
+      "verified": false,
+      "hit": 1.0,
+      "recall": 0.6,
+      "precision": 0.6,
+      "rr": 0.5,
+      "gold": [
+        "AAPL 10-K FY2023 p.28",
+        "AAPL 10-K FY2023 p.29",
+        "AAPL 10-K FY2023 p.31",
+        "AAPL 10-K FY2023 p.32",
+        "AAPL 10-K FY2023 p.35"
+      ],
+      "top": [
+        "AAPL 10-K FY2023 p.20 (0.768)",
+        "AAPL 10-K FY2023 p.29 (0.766)",
+        "AAPL 10-K FY2023 p.48 (0.760)",
+        "AAPL 10-K FY2023 p.35 (0.756)",
+        "AAPL 10-K FY2023 p.28 (0.755)"
+      ]
+    },
+    {
+      "id": "g0007",
+      "category": "simple_lookup",
+      "verified": false,
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0.0,
+      "gold": [
+        "AAPL 10-K FY2023 p.4"
+      ],
+      "top": [
+        "AAPL 10-K FY2023 p.48 (0.733)",
+        "AAPL 10-K FY2023 p.33 (0.730)",
+        "AAPL 10-K FY2023 p.20 (0.729)",
+        "AAPL 10-K FY2023 p.45 (0.723)",
+        "AAPL 10-K FY2023 p.45 (0.713)"
+      ]
+    },
+    {
+      "id": "g0008",
+      "category": "simple_lookup",
+      "verified": false,
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "gold": [
+        "MSFT 10-K FY2023 p.9"
+      ],
+      "top": [
+        "MSFT 10-K FY2024 p.8 (0.731)",
+        "MSFT 10-K FY2023 p.9 (0.697)",
+        "MSFT 10-K FY2023 p.95 (0.685)",
+        "MSFT 10-K FY2023 p.10 (0.681)",
+        "MSFT 10-K FY2023 p.8 (0.675)"
+      ]
+    },
+    {
+      "id": "g0009",
+      "category": "simple_lookup",
+      "verified": false,
+      "hit": 1.0,
+      "recall": 0.5,
+      "precision": 0.2,
+      "rr": 0.5,
+      "gold": [
+        "MSFT 10-K FY2023 p.62",
+        "MSFT 10-K FY2023 p.90"
+      ],
+      "top": [
+        "MSFT 10-K FY2023 p.44 (0.741)",
+        "MSFT 10-K FY2023 p.90 (0.731)",
+        "MSFT 10-K FY2023 p.96 (0.730)",
+        "MSFT 10-K FY2023 p.106 (0.730)",
+        "MSFT 10-K FY2023 p.95 (0.729)"
+      ]
+    },
+    {
+      "id": "g0010",
+      "category": "simple_lookup",
+      "verified": false,
+      "hit": 1.0,
+      "recall": 0.4,
+      "precision": 0.4,
+      "rr": 0.5,
+      "gold": [
+        "MSFT 10-K FY2024 p.43",
+        "MSFT 10-K FY2024 p.44",
+        "MSFT 10-K FY2024 p.56",
+        "MSFT 10-K FY2024 p.92",
+        "MSFT 10-K FY2024 p.93"
+      ],
+      "top": [
+        "MSFT 10-K FY2023 p.95 (0.773)",
+        "MSFT 10-K FY2024 p.93 (0.767)",
+        "MSFT 10-K FY2023 p.44 (0.747)",
+        "MSFT 10-K FY2024 p.45 (0.746)",
+        "MSFT 10-K FY2024 p.43 (0.739)"
+      ]
+    },
+    {
+      "id": "g0011",
+      "category": "table_extraction",
+      "verified": false,
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "gold": [
+        "AAPL 10-K FY2023 p.22",
+        "AAPL 10-K FY2023 p.35"
+      ],
+      "top": [
+        "AAPL 10-K FY2023 p.22 (0.801)",
+        "AAPL 10-K FY2023 p.35 (0.781)",
+        "AAPL 10-K FY2023 p.48 (0.773)",
+        "AAPL 10-K FY2023 p.21 (0.767)",
+        "AAPL 10-K FY2023 p.20 (0.752)"
+      ]
+    },
+    {
+      "id": "g0012",
+      "category": "table_extraction",
+      "verified": false,
+      "hit": 1.0,
+      "recall": 0.6666666666666666,
+      "precision": 0.4,
+      "rr": 1.0,
+      "gold": [
+        "AAPL 10-K FY2023 p.22",
+        "AAPL 10-K FY2023 p.28",
+        "AAPL 10-K FY2023 p.35"
+      ],
+      "top": [
+        "AAPL 10-K FY2023 p.22 (0.811)",
+        "AAPL 10-K FY2023 p.35 (0.778)",
+        "AAPL 10-K FY2023 p.20 (0.758)",
+        "AAPL 10-K FY2023 p.48 (0.752)",
+        "AAPL 10-K FY2023 p.21 (0.740)"
+      ]
+    },
+    {
+      "id": "g0013",
+      "category": "table_extraction",
+      "verified": false,
+      "hit": 1.0,
+      "recall": 0.5,
+      "precision": 0.2,
+      "rr": 0.5,
+      "gold": [
+        "MSFT 10-K FY2023 p.45",
+        "MSFT 10-K FY2023 p.94"
+      ],
+      "top": [
+        "MSFT 10-K FY2023 p.95 (0.766)",
+        "MSFT 10-K FY2023 p.45 (0.765)",
+        "MSFT 10-K FY2024 p.44 (0.761)",
+        "MSFT 10-K FY2023 p.44 (0.760)",
+        "MSFT 10-K FY2024 p.93 (0.755)"
+      ]
+    },
+    {
+      "id": "g0014",
+      "category": "table_extraction",
+      "verified": false,
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "gold": [
+        "MSFT 10-K FY2023 p.95"
+      ],
+      "top": [
+        "MSFT 10-K FY2023 p.95 (0.768)",
+        "MSFT 10-K FY2024 p.93 (0.757)",
+        "MSFT 10-K FY2023 p.44 (0.750)",
+        "MSFT 10-K FY2023 p.47 (0.750)",
+        "MSFT 10-K FY2023 p.41 (0.738)"
+      ]
+    },
+    {
+      "id": "g0015",
+      "category": "multi_hop",
+      "verified": false,
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "gold": [
+        "AAPL 10-K FY2023 p.23"
+      ],
+      "top": [
+        "AAPL 10-K FY2023 p.23 (0.798)",
+        "AAPL 10-K FY2023 p.20 (0.752)",
+        "AAPL 10-K FY2023 p.22 (0.737)",
+        "AAPL 10-K FY2023 p.35 (0.728)",
+        "AAPL 10-K FY2023 p.33 (0.725)"
+      ]
+    },
+    {
+      "id": "g0016",
+      "category": "multi_hop",
+      "verified": false,
+      "hit": 1.0,
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "gold": [
+        "AAPL 10-K FY2023 p.22"
+      ],
+      "top": [
+        "AAPL 10-K FY2023 p.48 (0.791)",
+        "AAPL 10-K FY2023 p.22 (0.789)",
+        "AAPL 10-K FY2023 p.35 (0.789)",
+        "AAPL 10-K FY2023 p.21 (0.762)",
+        "AAPL 10-K FY2023 p.20 (0.744)"
+      ]
+    },
+    {
+      "id": "g0017",
+      "category": "multi_hop",
+      "verified": false,
+      "hit": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "rr": 0.0,
+      "gold": [
+        "MSFT 10-K FY2024 p.43",
+        "MSFT 10-K FY2024 p.56"
+      ],
+      "top": [
+        "MSFT 10-K FY2023 p.95 (0.735)",
+        "MSFT 10-K FY2023 p.47 (0.733)",
+        "MSFT 10-K FY2024 p.93 (0.722)",
+        "MSFT 10-K FY2023 p.94 (0.719)",
+        "MSFT 10-K FY2023 p.44 (0.719)"
+      ]
+    },
+    {
+      "id": "g0018",
+      "category": "comparative",
+      "verified": false,
+      "hit": 1.0,
+      "recall": 0.25,
+      "precision": 0.2,
+      "rr": 1.0,
+      "gold": [
+        "AAPL 10-K FY2023 p.23",
+        "AAPL 10-K FY2023 p.28",
+        "MSFT 10-K FY2023 p.47",
+        "MSFT 10-K FY2023 p.58"
+      ],
+      "top": [
+        "MSFT 10-K FY2023 p.47 (0.741)",
+        "AAPL 10-K FY2023 p.20 (0.698)",
+        "AAPL 10-K FY2023 p.48 (0.665)",
+        "MSFT 10-K FY2023 p.95 (0.661)",
+        "AAPL 10-K FY2023 p.22 (0.661)"
+      ]
+    }
+  ]
+}
